@@ -171,7 +171,7 @@ h1,h2,h3{margin:0}
       <button class="chip" data-c="Ragu-ragu">Ragu-ragu</button>
       <button class="chip" data-c="Asal tebak">Asal tebak</button>
     </div>
-    <p class="muted" style="margin:0 0 4px;font-size:.85rem">Pilih seberapa yakin kamu, lalu jawab.</p>
+    <p class="muted" style="margin:0 0 4px;font-size:.85rem">Keyakinan boleh dipilih, boleh juga langsung jawab.</p>
 
     <div id="pilihan"></div>
   </section>
@@ -239,6 +239,34 @@ let murid = null, paket = null;
 let idx = 0, benar = 0, rincian = [], yakin = null, terkunci = false, timerLanjut = null;
 
 function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('show'),2400); }
+let audioCtx = null;
+function bunyi(jenis){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t0 = audioCtx.currentTime;
+    const nada = (f, mulai, durasi, tipe='sine', vol=0.25) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = tipe;
+      o.frequency.setValueAtTime(f, t0 + mulai);
+      g.gain.setValueAtTime(0.0001, t0 + mulai);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + mulai + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + mulai + durasi);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t0 + mulai); o.stop(t0 + mulai + durasi + 0.05);
+    };
+    if(jenis === 'benar'){            // nada naik, ceria
+      nada(784, 0, 0.14); nada(1046, 0.12, 0.2); nada(1318, 0.26, 0.3);
+      if(navigator.vibrate) navigator.vibrate(40);
+    } else if(jenis === 'salah'){     // nada turun, tumpul
+      nada(230, 0, 0.22, 'sawtooth', 0.15); nada(165, 0.18, 0.35, 'sawtooth', 0.15);
+      if(navigator.vibrate) navigator.vibrate([120, 60, 120]);
+    } else {                          // klik kecil
+      nada(660, 0, 0.05, 'triangle', 0.12);
+    }
+  } catch(e){}
+}
+
 function tampil(id){ ['#secMasuk','#secPaket','#secKerja','#secHasil'].forEach(s => $(s).classList.toggle('hidden', s !== id)); }
 function selesaiLokal(){ try { return JSON.parse(localStorage.getItem(KUNCI_SELESAI)) || {}; } catch(e){ return {}; } }
 function tandaiSelesai(id, persen){ const m = selesaiLokal(); m[id] = Math.max(m[id] || 0, persen); localStorage.setItem(KUNCI_SELESAI, JSON.stringify(m)); }
@@ -307,12 +335,12 @@ function tampilSoal(){
   if(s.pilihan){
     const satuKolom = s.pilihan.some(p => p.length > 14);
     $('#pilihan').innerHTML = `<div class="choices ${satuKolom ? 'one' : ''}">` +
-      s.pilihan.map(p => `<button class="opt" data-p="${esc(p)}" disabled>${esc(p)}</button>`).join('') + `</div>`;
+      s.pilihan.map(p => `<button class="opt" data-p="${esc(p)}">${esc(p)}</button>`).join('') + `</div>`;
     $$('#pilihan .opt').forEach(b => b.onclick = () => jawab(b.dataset.p, b));
   } else {
     $('#pilihan').innerHTML = `<div class="isian">
-      <input id="isian" placeholder="Ketik jawabanmu" autocomplete="off" disabled>
-      <button id="btnPeriksa" class="btn" disabled style="width:auto;padding:14px 18px">Periksa</button></div>`;
+      <input id="isian" placeholder="Ketik jawabanmu" autocomplete="off">
+      <button id="btnPeriksa" class="btn" style="width:auto;padding:14px 18px">Periksa</button></div>`;
     $('#btnPeriksa').onclick = () => jawab($('#isian').value.trim(), null);
     $('#isian').onkeydown = e => { if(e.key === 'Enter' && !$('#btnPeriksa').disabled) jawab($('#isian').value.trim(), null); };
   }
@@ -327,11 +355,11 @@ $$('.chip').forEach(c => c.onclick = () => {
 
 function jawab(nilai, tombol){
   if(terkunci) return;
-  if(!yakin) return toast('Pilih dulu seberapa yakin kamu.');
   terkunci = true;
   const s = paket.soal[idx];
   const ya = nilai.trim().toLowerCase() === String(s.kunci).trim().toLowerCase();
   if(ya) benar++;
+  bunyi(ya ? 'benar' : 'salah');
   $('#skorKecil').textContent = benar;
   rincian.push({ tanya:s.tanya, jawab:nilai, kunci:s.kunci, benar:ya, yakin, pembahasan:s.pembahasan });
 

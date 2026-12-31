@@ -5,61 +5,73 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BelajarYuk — Dashboard Wali</title>
 <style>
-:root{--bg:#0b0d1e;--card:#1b2045;--line:#2c3466;--tx:#f2f4ff;--mut:#9aa3d1;--ac:#5b6cff;--ac2:#3ea8ff;--ok:#22c55e;--bad:#f43f5e;--gold:#ffc53d}
+:root{--card:#1b2045;--line:#2c3466;--tx:#f2f4ff;--mut:#9aa3d1;--ac:#5b6cff;--ac2:#3ea8ff;--ok:#7ef0a6;--bad:#ff9fb2;--gold:#ffc53d;--field:#11142e}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#2a3478 0%,transparent 60%),linear-gradient(180deg,#0b0d1e 0%,#1d1036 55%,#4a1230 100%) fixed;padding:0 16px 60px}
-.wrap{max-width:760px;margin:0 auto}
-h1{font-size:1.5rem;font-weight:900;margin:18px 0 4px}
-h2{font-size:1.1rem;font-weight:900;margin:0 0 6px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#2a3478 0%,transparent 60%),linear-gradient(180deg,#0b0d1e 0%,#1d1036 55%,#4a1230 100%) fixed;padding:0 12px 60px;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;width:100%}
+h1{font-size:clamp(1.25rem,4vw,1.5rem);font-weight:900;margin:18px 0 4px}
+h2{font-size:1.08rem;font-weight:900;margin:0 0 8px}
 h3{font-size:1rem;font-weight:900;margin:14px 0 6px}
-.hint{color:var(--mut);font-size:.92rem;font-weight:600}
+.hint{color:var(--mut);font-size:.92rem;font-weight:600;margin:4px 0}
 .hidden{display:none!important}
 
 /* Bar atas */
-.topbar{position:sticky;top:0;z-index:4;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(11,13,30,.85);backdrop-filter:blur(8px);padding:12px 0;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:4;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(11,13,30,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid var(--line)}
 .topbar .lbl{font-weight:900;font-size:.9rem;color:var(--mut);white-space:nowrap}
-.topbar input{flex:1;min-width:140px;max-width:220px}
+.topbar input{flex:1 1 120px;min-width:0;max-width:220px;margin:0}
+.topbar .grow{margin-left:auto}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.25)}
-input,textarea,select{width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#11142e;color:var(--tx);font:inherit;font-weight:700;margin:6px 0 14px;text-transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,20px);margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.25);min-width:0}
+input,textarea,select{width:100%;padding:12px 13px;border-radius:14px;border:2px solid var(--line);background:var(--field);color:var(--tx);font:inherit;font-size:16px;font-weight:700;margin:6px 0 14px;max-width:100%}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ac2)}
 input.kodeInput{text-transform:uppercase;letter-spacing:3px;font-weight:900}
-textarea{min-height:120px;resize:vertical}
-select option{background:#11142e;color:var(--tx)}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+textarea.tinggi{min-height:220px;font-size:15px}
+select option{background:var(--field);color:var(--tx)}
 label{display:block;font-weight:800;font-size:.92rem}
 label.cek{font-weight:600;color:var(--mut);margin:6px 0;display:flex;align-items:center;gap:8px}
-label.cek input{width:auto;margin:0;accent-color:var(--ac)}
-input[type=file]{font-weight:600;color:var(--mut);padding:10px;border-style:dashed}
+label.cek input{width:auto;margin:0;accent-color:var(--ac);flex:0 0 auto}
+input[type=file]{font-weight:600;color:var(--mut);padding:10px;border-style:dashed;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 
-button{background:var(--ac);color:#fff;border:0;border-radius:16px;padding:13px 18px;font:inherit;font-weight:900;cursor:pointer;margin-top:6px;box-shadow:0 5px 0 #3642c4;transition:transform .05s}
+button{background:var(--ac);color:#fff;border:0;border-radius:16px;padding:12px 18px;font:inherit;font-weight:900;cursor:pointer;margin-top:6px;box-shadow:0 5px 0 #3642c4;transition:transform .05s;max-width:100%;-webkit-tap-highlight-color:transparent}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #3642c4}
+button.full{width:100%}
 button.ghost{background:transparent;color:var(--ac2);border:2px solid var(--line);box-shadow:none}
-button.danger{background:transparent;color:#ff9fb2;border:2px solid #7a2236;box-shadow:none}
+button.danger{background:transparent;color:var(--bad);border:2px solid #7a2236;box-shadow:none}
 button.sm{padding:9px 13px;font-size:.9rem;margin-top:0}
-button:disabled{opacity:.5;cursor:default}
+button:disabled{opacity:.5;cursor:default;transform:none}
+
+/* Tab mode */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.tabs button{margin:0;box-shadow:none;background:transparent;color:var(--mut);border:2px solid var(--line);padding:11px 8px;font-size:.92rem}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 4px 0 #3642c4}
 
 /* Daftar murid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:10px}
-.murid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;text-align:left;color:var(--tx);box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .05s}
-.murid:active{transform:translateY(3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:8px}
+.murid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;text-align:left;color:var(--tx);box-shadow:0 5px 0 rgba(0,0,0,.25);margin:0;width:100%}
+.murid:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .murid.aktif{border-color:var(--ac2)}
-.murid .nm{font-weight:900;font-size:1.05rem;margin-bottom:6px}
-.murid .kd{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:.95rem}
-.murid .sub{color:var(--mut);font-size:.82rem;font-weight:600;margin-top:4px}
+.murid .nm{font-weight:900;font-size:1.02rem;margin-bottom:6px;overflow-wrap:anywhere}
+.murid .kd{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:.92rem}
+.murid .sub{color:var(--mut);font-size:.8rem;font-weight:600;margin-top:4px}
 
-.kode{font-size:2.2rem;letter-spacing:8px;font-weight:900;color:var(--gold);text-align:center;padding:16px;background:#1d2a5c;border:2px dashed var(--ac2);border-radius:18px}
-.item{background:#11142e;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
-.ok{color:#7ef0a6}.bad{color:#ff9fb2}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.kode{font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:6px;font-weight:900;color:var(--gold);text-align:center;padding:14px;background:#1d2a5c;border:2px dashed var(--ac2);border-radius:18px}
+.item{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:320px}
 td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
-th{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+th{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
 details{margin-top:6px}
 summary{cursor:pointer;color:var(--ac2);font-weight:800}
-.status{font-weight:800;color:var(--mut);font-size:.9rem;margin:6px 0}
+.status{font-weight:700;color:var(--mut);font-size:.9rem;margin:6px 0;overflow-wrap:anywhere}
+.cekHasil{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-size:.92rem;line-height:1.5}
+.cekHasil .galat{color:var(--bad);margin-top:6px}
 
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#fff;color:#0b0d1e;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;transition:.3s;max-width:90%;text-align:center;z-index:10;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:#0b0d1e;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;transition:.3s;width:max-content;max-width:92%;text-align:center;z-index:10;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .toast.show{opacity:1}
 </style>
 </head>
@@ -69,9 +81,9 @@ summary{cursor:pointer;color:var(--ac2);font-weight:800}
   <!-- BAR ATAS: kode murid -->
   <div class="topbar">
     <div class="lbl">Kode murid</div>
-    <input id="kodeMasuk" class="kodeInput" placeholder="AB12CD" maxlength="6" autocomplete="off">
+    <input id="kodeMasuk" class="kodeInput" placeholder="AB12CD" maxlength="6" autocomplete="off" autocapitalize="characters">
     <button class="sm" id="btnBuka">Buka</button>
-    <button class="sm ghost" id="btnTambah" style="margin-left:auto">+ Tambah murid</button>
+    <button class="sm ghost grow" id="btnTambah">+ Tambah murid</button>
   </div>
 
   <h1>Dashboard Wali & Guru</h1>
@@ -80,22 +92,22 @@ summary{cursor:pointer;color:var(--ac2);font-weight:800}
   <!-- TAMBAH MURID -->
   <div class="card hidden" id="cardTambah">
     <h2>Murid baru</h2>
-    <label>Nama murid</label>
-    <input id="namaBaru" placeholder="Contoh: Rina">
-    <div class="row" style="align-items:center">
+    <label for="namaBaru">Nama murid</label>
+    <input id="namaBaru" placeholder="Contoh: Rina" autocomplete="off">
+    <div class="row">
       <button id="btnBuatKode">Buat kode</button>
-      <button class="ghost" id="btnTutupTambah">Batal</button>
+      <button class="ghost" id="btnTutupTambah">Tutup</button>
     </div>
     <div id="kodeBaru" class="hidden" style="margin-top:14px"></div>
   </div>
 
   <!-- DAFTAR MURID -->
-  <div class="card" id="cardDaftar">
+  <div class="card">
     <h2>Daftar murid</h2>
     <div id="daftarMurid" class="grid"><p class="hint">Memuat...</p></div>
   </div>
 
-  <!-- PANEL MURID TERPILIH -->
+  <!-- PANEL MURID -->
   <div id="panelMurid" class="hidden">
     <div class="card">
       <h2>Murid: <span id="namaMurid"></span></h2>
@@ -103,35 +115,72 @@ summary{cursor:pointer;color:var(--ac2);font-weight:800}
     </div>
 
     <div class="card">
-      <h2>Buat paket soal baru</h2>
-      <p class="hint">Tempel materi, unggah foto kisi-kisi, atau unggah PDF/.txt. Paket langsung dikirim ke murid.</p>
-      <div class="row">
-        <div><label>Mata pelajaran</label><input id="pMapel" placeholder="Contoh: Biologi"></div>
-        <div><label>Topik</label><input id="pTopik" placeholder="Contoh: Fotosintesis"></div>
+      <h2>Kirim paket soal</h2>
+      <div class="tabs">
+        <button id="modeOtomatis" class="on">Buat otomatis dari materi</button>
+        <button id="modeManual">Tempel soal sendiri</button>
       </div>
-      <label>Sumber materi</label>
-      <input type="file" id="pFile" accept="image/*,.pdf,.txt,.md,text/plain,application/pdf">
-      <p class="hint" id="pFileStatus">Teks dari file akan masuk ke kotak di bawah dan bisa kamu edit.</p>
-      <textarea id="pTeks" placeholder="Tempel materi di sini, minimal beberapa kalimat..."></textarea>
-      <div class="row">
-        <div><label>Jumlah soal</label>
-          <select id="pJumlah"><option>5</option><option selected>10</option><option>15</option></select></div>
-        <div><label>Tingkat</label>
-          <select id="pLevel">
-            <option value="mudah">Mudah</option>
-            <option value="sedang" selected>Sedang</option>
-            <option value="sulit">Sulit</option>
-          </select></div>
+
+      <!-- MODE OTOMATIS -->
+      <div id="formOtomatis">
+        <p class="hint">Aplikasi membuat soal dari materimu. Cocok untuk latihan cepat.</p>
+        <div class="row">
+          <div><label for="pMapel">Mata pelajaran</label><input id="pMapel" placeholder="Contoh: Biologi"></div>
+          <div><label for="pTopik">Topik</label><input id="pTopik" placeholder="Contoh: Fotosintesis"></div>
+        </div>
+        <label for="pFile">Ambil teks dari file (opsional)</label>
+        <input type="file" id="pFile" accept="image/*,.pdf,.txt,.md,text/plain,application/pdf">
+        <p class="hint" id="pFileStatus">Foto, PDF berisi teks, atau .txt/.md. Teksnya akan masuk ke kotak di bawah.</p>
+        <label for="pTeks">Isi materi</label>
+        <textarea id="pTeks" placeholder="Tempel materi di sini, minimal beberapa kalimat..."></textarea>
+        <div class="row">
+          <div><label for="pJumlah">Jumlah soal</label>
+            <select id="pJumlah"><option>5</option><option selected>10</option><option>15</option></select></div>
+          <div><label for="pLevel">Tingkat</label>
+            <select id="pLevel">
+              <option value="mudah">Mudah</option>
+              <option value="sedang" selected>Sedang</option>
+              <option value="sulit">Sulit</option>
+            </select></div>
+        </div>
+        <label>Jenis soal</label>
+        <label class="cek"><input type="checkbox" id="jPG" checked> Pilihan ganda</label>
+        <label class="cek"><input type="checkbox" id="jIS" checked> Isian singkat</label>
+        <label class="cek"><input type="checkbox" id="jBS" checked> Benar atau salah</label>
+        <button class="full" id="btnKirimOtomatis">Buat dan kirim ke murid</button>
       </div>
-      <label>Jenis soal</label>
-      <label class="cek"><input type="checkbox" id="jPG" checked> Pilihan ganda</label>
-      <label class="cek"><input type="checkbox" id="jIS" checked> Isian singkat</label>
-      <label class="cek"><input type="checkbox" id="jBS" checked> Benar atau salah</label>
-      <button id="btnPaket">Buat dan kirim ke murid</button>
+
+      <!-- MODE MANUAL -->
+      <div id="formManual" class="hidden">
+        <p class="hint">Tempel soal yang sudah kamu punya. Jumlah dan tingkat tidak dipakai di mode ini.</p>
+        <div class="row">
+          <div><label for="mMapel">Mata pelajaran</label><input id="mMapel" placeholder="Contoh: Koding"></div>
+          <div><label for="mTopik">Topik</label><input id="mTopik" placeholder="Contoh: Penalaran"></div>
+        </div>
+        <label for="mTeks">Soal</label>
+        <p class="hint">Format per soal (pisahkan tiap soal dengan baris kosong):</p>
+        <div class="item" style="font-size:.85rem;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace">1. Pertanyaan di sini
+A. Pilihan pertama
+B. Pilihan kedua
+C. Pilihan ketiga
+D. Pilihan keempat
+Kunci: B
+Pembahasan: Penjelasan singkat (boleh dikosongkan)
+
+2. Pernyataan benar atau salah
+Kunci: Benar</div>
+        <p class="hint">Soal dengan pilihan A–D = pilihan ganda. Kunci "Benar" atau "Salah" = benar/salah. Kunci berupa tulisan = isian singkat.</p>
+        <textarea id="mTeks" class="tinggi" placeholder="Tempel soal di sini..."></textarea>
+        <div class="row">
+          <button class="ghost" id="btnCekManual">Cek format</button>
+          <button id="btnKirimManual">Kirim ke murid</button>
+        </div>
+        <div id="hasilCek"></div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>Paket soal yang sudah dikirim</h2>
+      <h2>Paket yang sudah dikirim</h2>
       <div id="listPaket"><p class="hint">Belum ada paket.</p></div>
     </div>
 
@@ -142,7 +191,7 @@ summary{cursor:pointer;color:var(--ac2);font-weight:800}
   </div>
 
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -158,7 +207,7 @@ const firebaseConfig = {
   appId: "1:548699509547:web:669a52316d6be30ba86b6e"
 };
 if(typeof firebase === 'undefined'){
-  document.body.innerHTML = '<div style="font-family:system-ui;color:#f2f4ff;padding:24px;max-width:520px;margin:40px auto;line-height:1.6"><h2>Gagal memuat Firebase</h2><p>Halaman ini perlu dibuka lewat link internet (misalnya dari Vercel) di Chrome atau browser biasa, bukan dari pratinjau aplikasi.</p><p>Pastikan HP terhubung ke internet, lalu muat ulang halaman.</p></div>';
+  document.body.innerHTML = '<div style="font-family:system-ui;color:#f2f4ff;padding:24px;max-width:520px;margin:40px auto;line-height:1.6"><h2>Gagal memuat Firebase</h2><p>Buka halaman ini lewat link internet (misalnya Vercel) di Chrome, bukan dari pratinjau aplikasi.</p><p>Pastikan internet aktif, lalu muat ulang.</p></div>';
   throw new Error('Firebase SDK tidak termuat');
 }
 firebase.initializeApp(firebaseConfig);
@@ -167,9 +216,14 @@ const fs = firebase.firestore();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STOP = new Set('yang dan di ke dari ini itu dengan untuk pada adalah akan dalam atau oleh juga tidak bisa ada seperti karena saat sebagai secara serta agar'.split(' '));
+const FILE_DEFAULT = 'Foto, PDF berisi teks, atau .txt/.md. Teksnya akan masuk ke kotak di bawah.';
 let kodeAktif = null;
+let mode = 'otomatis';
 
-function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('show'),2400); }
+function toast(t){
+  const e = $('#toast'); e.textContent = t; e.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2400);
+}
 const hariIni = () => new Date().toISOString().slice(0,10);
 const acak = a => [...a].sort(() => Math.random() - .5);
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -178,8 +232,13 @@ function kodeBaru(){
   let k=''; for(let i=0;i<6;i++) k += huruf[Math.floor(Math.random()*huruf.length)];
   return k;
 }
+function setTombol(btn, sedang, teks){
+  btn.disabled = sedang;
+  if(sedang){ btn.dataset.teks = btn.textContent; btn.textContent = teks; }
+  else if(btn.dataset.teks){ btn.textContent = btn.dataset.teks; }
+}
 
-/* ---- Daftar murid (kartu) ---- */
+/* ---- Daftar murid ---- */
 async function muatDaftarMurid(){
   const box = $('#daftarMurid');
   try {
@@ -200,6 +259,8 @@ $('#btnTutupTambah').onclick = () => $('#cardTambah').classList.add('hidden');
 $('#btnBuatKode').onclick = async () => {
   const nama = $('#namaBaru').value.trim();
   if(!nama) return toast('Isi nama murid dulu.');
+  const btn = $('#btnBuatKode');
+  setTombol(btn, true, 'Membuat...');
   const kode = kodeBaru();
   try {
     await fs.collection('kode').doc(kode).set({ nama, dibuat: hariIni() });
@@ -209,6 +270,7 @@ $('#btnBuatKode').onclick = async () => {
     toast('Kode berhasil dibuat.');
     muatDaftarMurid();
   } catch(e){ toast('Gagal membuat kode. Cek koneksi.'); }
+  setTombol(btn, false);
 };
 
 /* ---- Buka murid ---- */
@@ -221,15 +283,25 @@ async function bukaMurid(kode){
     if(!doc.exists) return toast('Kode tidak ditemukan.');
     kodeAktif = kode;
     $('#kodeMasuk').value = kode;
-    $('#namaMurid').textContent = doc.data().nama;
+    $('#namaMurid').textContent = doc.data().nama || '-';
     $('#kodeAktif').textContent = kode;
     $('#panelMurid').classList.remove('hidden');
     document.querySelectorAll('.murid').forEach(b => b.classList.toggle('aktif', b.dataset.kode === kode));
-    await muatPaket();
-    await muatHasil();
+    await Promise.all([muatPaket(), muatHasil()]);
     $('#panelMurid').scrollIntoView({behavior:'smooth', block:'start'});
   } catch(e){ toast('Gagal memuat data. Cek koneksi.'); }
 }
+
+/* ---- Mode: otomatis / manual ---- */
+function setMode(m){
+  mode = m;
+  $('#modeOtomatis').classList.toggle('on', m === 'otomatis');
+  $('#modeManual').classList.toggle('on', m === 'manual');
+  $('#formOtomatis').classList.toggle('hidden', m !== 'otomatis');
+  $('#formManual').classList.toggle('hidden', m !== 'manual');
+}
+$('#modeOtomatis').onclick = () => setMode('otomatis');
+$('#modeManual').onclick = () => setMode('manual');
 
 /* ---- Membaca file: gambar (OCR), PDF teks, dan .txt/.md ---- */
 const pustaka = {};
@@ -237,7 +309,8 @@ function muatSkrip(url){
   if(pustaka[url]) return pustaka[url];
   pustaka[url] = new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = url; s.onload = resolve; s.onerror = () => reject(new Error('Gagal memuat ' + url));
+    s.src = url; s.onload = resolve;
+    s.onerror = () => { delete pustaka[url]; reject(new Error('Gagal memuat pustaka pembaca.')); };
     document.head.appendChild(s);
   });
   return pustaka[url];
@@ -247,6 +320,7 @@ $('#pFile').onchange = async e => {
   const f = e.target.files[0];
   if(!f) return;
   const nama = f.name.toLowerCase();
+  const tujuan = mode === 'manual' ? $('#mTeks') : $('#pTeks');
   try {
     let teks = '';
     if(f.type.startsWith('text/') || nama.endsWith('.txt') || nama.endsWith('.md')){
@@ -263,7 +337,7 @@ $('#pFile').onchange = async e => {
       }
       if(!teks.trim()) throw new Error('PDF tidak berisi teks (mungkin hasil scan). Coba unggah fotonya.');
     } else if(f.type.startsWith('image/')){
-      setStatus('Membaca gambar dengan OCR, ini bisa memakan waktu 10–30 detik...');
+      setStatus('Membaca gambar dengan OCR, bisa 10–30 detik...');
       await muatSkrip('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js');
       const hasil = await Tesseract.recognize(f, 'ind+eng', {
         logger: m => { if(m.status === 'recognizing text') setStatus(`Membaca gambar... ${Math.round(m.progress*100)}%`); }
@@ -274,8 +348,8 @@ $('#pFile').onchange = async e => {
     }
     teks = teks.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     if(!teks) throw new Error('Tidak ada teks yang terbaca dari file ini.');
-    $('#pTeks').value = $('#pTeks').value ? $('#pTeks').value + '\n' + teks : teks;
-    setStatus('Teks berhasil dibaca. Periksa dan perbaiki bagian yang salah sebelum membuat paket.');
+    tujuan.value = tujuan.value ? tujuan.value + '\n\n' + teks : teks;
+    setStatus('Teks berhasil dibaca. Periksa dan perbaiki bagian yang salah.');
     toast('Teks dari file sudah masuk ✔');
   } catch(err){
     setStatus('Gagal: ' + err.message);
@@ -285,17 +359,29 @@ $('#pFile').onchange = async e => {
 };
 
 /* ---- Generator soal dari materi ---- */
-function kalimatKunci(t){ return t.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>25); }
-function kataKunci(s){ return s.split(/\W+/).filter(w=>w.length>3 && !STOP.has(w.toLowerCase())); }
+function bersihkan(t){ return t.replace(/[•·●▪■◦]/g,' ').replace(/\s+/g,' ').trim(); }
+function kalimatKunci(t){
+  return t.split(/(?<=[.!?])\s+|\n+/)
+    .map(s => bersihkan(s))
+    .filter(s => {
+      if(s.length < 40 || s.length > 220) return false;
+      const huruf = s.replace(/[^A-Za-z]/g,'');
+      if(!huruf.length) return false;
+      const kapital = s.replace(/[^A-Z]/g,'').length / huruf.length;
+      if(kapital > 0.5) return false;
+      return (s.match(/[a-z]{3,}/g) || []).length >= 4;
+    });
+}
+function kataKunci(s){ return s.split(/\W+/).filter(w => w.length > 3 && !STOP.has(w.toLowerCase()) && !/^[A-Z0-9]+$/.test(w)); }
 function buatSoal(teks, n, jenis, level){
   const ks = kalimatKunci(teks);
   const semua = [...new Set(ks.flatMap(kataKunci))];
   const pakai = new Set(), hasil = [];
-  for(let p=0; hasil.length<n && p<n*6; p++){
+  for(let p = 0; hasil.length < n && p < n*6 && ks.length; p++){
     const i = p % ks.length, kal = ks[i];
-    const kata = kataKunci(kal).filter(w=>!pakai.has(w.toLowerCase()));
+    const kata = kataKunci(kal).filter(w => !pakai.has(w.toLowerCase()));
     if(!kata.length) continue;
-    const target = kata.reduce((a,b)=>b.length>a.length?b:a);
+    const target = kata.reduce((a,b) => b.length > a.length ? b : a);
     pakai.add(target.toLowerCase());
     const jen = jenis[hasil.length % jenis.length];
     const dasar = { jenis:jen, level, sumber:`Kalimat ${i+1}`, pembahasan:`Jawabannya ada di kalimat: "${kal}"` };
@@ -304,14 +390,14 @@ function buatSoal(teks, n, jenis, level){
       const benar = hasil.length % 2 === 0;
       let pernyataan = kal;
       if(!benar){
-        const ganti = semua.find(w=>w.toLowerCase()!==target.toLowerCase()) || 'lainnya';
+        const ganti = semua.find(w => w.toLowerCase() !== target.toLowerCase()) || 'lainnya';
         pernyataan = kal.replace(new RegExp(escRe(target)), ganti);
       }
-      hasil.push({...dasar, tanya:`Benar atau salah? "${pernyataan}"`, pilihan:['Benar','Salah'], kunci: benar?'Benar':'Salah'});
+      hasil.push({...dasar, tanya:`Benar atau salah? "${pernyataan}"`, pilihan:['Benar','Salah'], kunci: benar ? 'Benar' : 'Salah'});
     } else if(jen === 'pg'){
-      const pengecoh = semua.filter(w=>w.toLowerCase()!==target.toLowerCase()).slice(0,3);
-      while(pengecoh.length<3) pengecoh.push('Tidak ada jawaban lain');
-      hasil.push({...dasar, tanya:`Lengkapi kalimat: "${rumpang}"`, pilihan:acak([target,...pengecoh]), kunci:target});
+      const pengecoh = semua.filter(w => w.toLowerCase() !== target.toLowerCase()).slice(0,3);
+      while(pengecoh.length < 3) pengecoh.push('Tidak ada jawaban lain');
+      hasil.push({...dasar, tanya:`Lengkapi kalimat: "${rumpang}"`, pilihan:acak([target, ...pengecoh]), kunci:target});
     } else {
       hasil.push({...dasar, tanya:`Isi jawaban singkat: "${rumpang}"`, pilihan:null, kunci:target});
     }
@@ -319,8 +405,72 @@ function buatSoal(teks, n, jenis, level){
   return hasil;
 }
 
-/* ---- Buat paket ---- */
-$('#btnPaket').onclick = async () => {
+/* ---- Pembaca format soal manual ---- */
+function parseSoal(teks){
+  const blok = teks.replace(/\r/g,'').split(/\n\s*\n+/).map(b => b.trim()).filter(Boolean);
+  const soal = [], galat = [];
+  blok.forEach((b, i) => {
+    const nomor = i + 1;
+    const baris = b.split('\n').map(x => x.trim()).filter(Boolean);
+    let tanya = '', pilihan = [], kunci = '', pembahasan = '';
+    baris.forEach((l, k) => {
+      let m;
+      if(k === 0){ tanya = l.replace(/^\d+[.)]\s*/, ''); }
+      else if((m = l.match(/^([A-Da-d])[.)]\s*(.+)$/))) pilihan.push({ huruf:m[1].toUpperCase(), teks:m[2].trim() });
+      else if((m = l.match(/^kunci\s*:\s*(.+)$/i))) kunci = m[1].trim();
+      else if((m = l.match(/^pembahasan\s*:\s*(.+)$/i))) pembahasan = m[1].trim();
+      else tanya += ' ' + l;
+    });
+    tanya = tanya.trim();
+    if(!tanya){ galat.push(`Soal ${nomor}: pertanyaan kosong.`); return; }
+    if(!kunci){ galat.push(`Soal ${nomor}: baris "Kunci:" belum ada.`); return; }
+
+    let jenis, opsi = null, kunciTeks;
+    if(pilihan.length >= 2){
+      jenis = 'pg'; opsi = pilihan.map(p => p.teks);
+      const cocok = pilihan.find(p => p.huruf === kunci.toUpperCase()) || pilihan.find(p => p.teks.toLowerCase() === kunci.toLowerCase());
+      if(!cocok){ galat.push(`Soal ${nomor}: kunci "${kunci}" tidak cocok dengan pilihan A–D.`); return; }
+      kunciTeks = cocok.teks;
+    } else if(/^(benar|salah)$/i.test(kunci)){
+      jenis = 'bs'; opsi = ['Benar','Salah'];
+      kunciTeks = kunci[0].toUpperCase() + kunci.slice(1).toLowerCase();
+    } else {
+      jenis = 'is'; kunciTeks = kunci;
+    }
+    soal.push({ jenis, tanya, pilihan: opsi, kunci: kunciTeks, pembahasan: pembahasan || 'Pelajari kembali materinya.', level: 'manual', sumber: 'Soal manual' });
+  });
+  return { soal, galat };
+}
+function ringkasJenis(soal){
+  const pg = soal.filter(s => s.jenis === 'pg').length;
+  const is = soal.filter(s => s.jenis === 'is').length;
+  const bs = soal.filter(s => s.jenis === 'bs').length;
+  return `${pg} pilihan ganda, ${is} isian singkat, ${bs} benar/salah`;
+}
+$('#btnCekManual').onclick = () => {
+  const { soal, galat } = parseSoal($('#mTeks').value.trim());
+  const box = $('#hasilCek');
+  if(!$('#mTeks').value.trim()){ box.innerHTML = '<div class="cekHasil">Tempel soal dulu.</div>'; return; }
+  box.innerHTML = `<div class="cekHasil">
+    ${soal.length ? `<div class="ok">✔ ${soal.length} soal terbaca (${ringkasJenis(soal)}).</div>` : ''}
+    ${galat.length ? `<div class="galat"><b>Perlu diperbaiki:</b><br>${galat.map(esc).join('<br>')}</div>` : ''}
+    ${!galat.length && soal.length ? '<div class="hint" style="margin-top:6px">Format sudah benar. Tekan "Kirim ke murid".</div>' : ''}
+  </div>`;
+};
+$('#btnKirimManual').onclick = async () => {
+  if(!kodeAktif) return toast('Pilih murid dulu.');
+  const mapel = $('#mMapel').value.trim(), topik = $('#mTopik').value.trim();
+  if(!mapel || !topik) return toast('Isi mata pelajaran dan topik.');
+  const { soal, galat } = parseSoal($('#mTeks').value.trim());
+  if(galat.length){ $('#btnCekManual').click(); return toast('Ada soal yang formatnya belum benar.'); }
+  if(!soal.length) return toast('Belum ada soal untuk dikirim.');
+  await simpanPaket(mapel, topik, soal, () => {
+    $('#mTeks').value = ''; $('#hasilCek').innerHTML = '';
+  }, $('#btnKirimManual'));
+};
+
+/* ---- Buat paket otomatis ---- */
+$('#btnKirimOtomatis').onclick = async () => {
   if(!kodeAktif) return toast('Pilih murid dulu.');
   const mapel = $('#pMapel').value.trim(), topik = $('#pTopik').value.trim(), teks = $('#pTeks').value.trim();
   if(!mapel || !topik) return toast('Isi mata pelajaran dan topik.');
@@ -331,60 +481,76 @@ $('#btnPaket').onclick = async () => {
   if($('#jBS').checked) jenis.push('bs');
   if(!jenis.length) return toast('Pilih minimal satu jenis soal.');
   const soal = buatSoal(teks, +$('#pJumlah').value, jenis, $('#pLevel').value);
-  if(!soal.length) return toast('Materi belum cukup untuk dibuatkan soal.');
+  if(!soal.length) return toast('Materi belum cukup untuk dibuatkan soal. Tambahkan kalimat yang lebih lengkap.');
+  await simpanPaket(mapel, topik, soal, () => {
+    $('#pTeks').value = '';
+    $('#pFile').value = '';
+    setStatus(FILE_DEFAULT);
+  }, $('#btnKirimOtomatis'));
+};
+
+/* ---- Simpan paket ke Firestore ---- */
+async function simpanPaket(mapel, topik, soal, bersihkanForm, tombol){
+  setTombol(tombol, true, 'Mengirim...');
   try {
     await fs.collection('paket').add({ kode:kodeAktif, mapel, topik, dibuat:hariIni(), waktu:Date.now(), soal });
-    $('#pTeks').value = '';
+    bersihkanForm();
     toast(`Paket ${soal.length} soal dikirim ke murid ✔`);
     await muatPaket();
   } catch(e){ toast('Gagal menyimpan paket. Cek koneksi.'); }
-};
+  setTombol(tombol, false);
+}
 
 /* ---- Daftar paket ---- */
 async function muatPaket(){
-  const snap = await fs.collection('paket').where('kode','==',kodeAktif).get();
-  const data = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b)=>b.waktu-a.waktu);
   const box = $('#listPaket');
-  if(!data.length){ box.innerHTML = '<p class="hint">Belum ada paket.</p>'; return; }
-  box.innerHTML = data.map(p => `<div class="item">
-    <b>${esc(p.mapel)}: ${esc(p.topik)}</b>
-    <div class="hint">${p.soal.length} soal · dibuat ${esc(p.dibuat)}</div>
-    <button class="danger sm" data-hapus="${p.id}" style="margin-top:8px">Hapus paket</button>
-  </div>`).join('');
-  box.querySelectorAll('[data-hapus]').forEach(b => b.onclick = async () => {
-    if(!confirm('Hapus paket ini? Murid tidak bisa mengerjakannya lagi.')) return;
-    await fs.collection('paket').doc(b.dataset.hapus).delete();
-    toast('Paket dihapus.'); muatPaket();
-  });
+  try {
+    const snap = await fs.collection('paket').where('kode','==',kodeAktif).get();
+    const data = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (b.waktu||0) - (a.waktu||0));
+    if(!data.length){ box.innerHTML = '<p class="hint">Belum ada paket.</p>'; return; }
+    box.innerHTML = data.map(p => `<div class="item">
+      <b>${esc(p.mapel)}: ${esc(p.topik)}</b>
+      <div class="hint">${(p.soal||[]).length} soal · dikirim ${esc(p.dibuat)}</div>
+      <button class="danger sm" data-hapus="${esc(p.id)}" style="margin-top:8px">Hapus paket</button>
+    </div>`).join('');
+    box.querySelectorAll('[data-hapus]').forEach(b => b.onclick = async () => {
+      if(!confirm('Hapus paket ini? Murid tidak bisa mengerjakannya lagi.')) return;
+      try { await fs.collection('paket').doc(b.dataset.hapus).delete(); toast('Paket dihapus.'); muatPaket(); }
+      catch(e){ toast('Gagal menghapus paket.'); }
+    });
+  } catch(e){ box.innerHTML = '<p class="hint">Gagal memuat paket. Cek koneksi.</p>'; }
 }
 
 /* ---- Hasil latihan ---- */
 async function muatHasil(){
-  const snap = await fs.collection('hasil').where('kode','==',kodeAktif).get();
-  const data = snap.docs.map(d => d.data()).sort((a,b)=>b.waktu-a.waktu);
   const box = $('#listHasil');
-  if(!data.length){ box.innerHTML = '<p class="hint">Belum ada hasil. Murid belum mengerjakan paket.</p>'; return; }
-  box.innerHTML = `<table>
-    <tr><th>Tanggal</th><th>Topik</th><th>Skor</th></tr>
-    ${data.map(h => {
-      const salah = (h.rincian||[]).filter(r => !r.benar);
-      return `<tr>
-        <td>${esc(h.tgl)}</td>
-        <td>${esc(h.topik)}<br><span class="hint">${esc(h.mapel)}</span></td>
-        <td class="${h.persen>=60?'ok':'bad'}"><b>${h.benar}/${h.total}</b> (${h.persen}%)
-          ${salah.length ? `<details><summary>Soal yang salah (${salah.length})</summary>
-            ${salah.map(r => `<div class="item" style="font-size:.88rem">
-              <div>${esc(r.tanya)}</div>
-              <div>Jawaban murid: <b>${esc(r.jawab || '-')}</b> · Kunci: <b>${esc(r.kunci)}</b></div>
-              <div class="hint">Keyakinan: ${esc(r.yakin || '-')}</div>
-            </div>`).join('')}
-          </details>` : ''}
-        </td></tr>`;
-    }).join('')}
-  </table>`;
+  try {
+    const snap = await fs.collection('hasil').where('kode','==',kodeAktif).get();
+    const data = snap.docs.map(d => d.data()).sort((a,b) => (b.waktu||0) - (a.waktu||0));
+    if(!data.length){ box.innerHTML = '<p class="hint">Belum ada hasil. Murid belum mengerjakan paket.</p>'; return; }
+    box.innerHTML = `<div class="tablewrap"><table>
+      <tr><th>Tanggal</th><th>Topik</th><th>Skor</th></tr>
+      ${data.map(h => {
+        const salah = (h.rincian || []).filter(r => !r.benar);
+        return `<tr>
+          <td>${esc(h.tgl)}</td>
+          <td>${esc(h.topik)}<br><span class="hint">${esc(h.mapel)}</span></td>
+          <td class="${h.persen >= 60 ? 'ok' : 'bad'}"><b>${h.benar}/${h.total}</b> (${h.persen}%)
+            ${salah.length ? `<details><summary>Soal yang salah (${salah.length})</summary>
+              ${salah.map(r => `<div class="item" style="font-size:.88rem">
+                <div>${esc(r.tanya)}</div>
+                <div>Jawaban murid: <b>${esc(r.jawab || '-')}</b> · Kunci: <b>${esc(r.kunci)}</b></div>
+                <div class="hint">Keyakinan: ${esc(r.yakin || '-')}</div>
+              </div>`).join('')}
+            </details>` : ''}
+          </td></tr>`;
+      }).join('')}
+    </table></div>`;
+  } catch(e){ box.innerHTML = '<p class="hint">Gagal memuat hasil. Cek koneksi.</p>'; }
 }
 
 /* ---- Mulai ---- */
+setStatus(FILE_DEFAULT);
 muatDaftarMurid();
 </script>
 </body>
