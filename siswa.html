@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BelajarYuk</title>
+<style>
+:root{
+  --bg:#0b0d1e;--bg2:#141836;--card:#1b2045;--line:#2c3466;
+  --tx:#f2f4ff;--mut:#9aa3d1;
+  --ac:#5b6cff;--ac2:#3ea8ff;--ok:#22c55e;--okd:#0f3d24;--bad:#f43f5e;--bad-d:#4a1424;
+  --gold:#ffc53d;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#2a3478 0%,transparent 60%),linear-gradient(180deg,#0b0d1e 0%,#1d1036 55%,#4a1230 100%) fixed;color:var(--tx);min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 40px}
+.hidden{display:none!important}
+
+/* Top bar */
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 8px}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx);display:grid;place-items:center;cursor:pointer;font-size:18px;flex:0 0 auto}
+.progress{flex:1;height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:999px;transition:width .4s}
+.badge{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--gold);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:.95rem}
+
+h1,h2,h3{margin:0}
+.title{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:800;margin-top:10px}
+.heading{font-size:1.35rem;font-weight:900;margin:4px 0 14px}
+
+/* Masuk */
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:30px}
+.field{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:1.1rem;font-weight:800;text-align:center;letter-spacing:4px;text-transform:uppercase}
+.field:focus{outline:none;border-color:var(--ac)}
+.btn{width:100%;padding:15px;border-radius:16px;border:0;background:var(--ac);color:#fff;font:inherit;font-weight:900;font-size:1rem;letter-spacing:.02em;cursor:pointer;box-shadow:0 5px 0 #3642c4;transition:transform .05s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3642c4}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ac2);box-shadow:none;border:2px solid var(--line)}
+.btn.green{background:var(--ok);box-shadow:0 5px 0 #15803d}
+.btn.green:active{box-shadow:0 2px 0 #15803d}
+.muted{color:var(--mut);font-size:.95rem}
+
+/* Mascot */
+.mascot{width:110px;height:110px;flex:0 0 auto}
+.mascot.sm{width:70px;height:70px}
+.bubble{background:#fff;color:#0b0d1e;border-radius:14px;padding:8px 12px;font-weight:800;font-size:.9rem;position:relative;max-width:180px}
+
+/* Path */
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}
+.node{position:relative;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:1.2rem;color:#fff;background:linear-gradient(180deg,var(--ac2),var(--ac));box-shadow:0 7px 0 #3642c4;display:grid;place-items:center;transition:transform .08s}
+.node:active{transform:translateY(4px);box-shadow:0 3px 0 #3642c4}
+.node.done{background:linear-gradient(180deg,#4ade80,var(--ok));box-shadow:0 7px 0 #15803d}
+.node.w1{background:linear-gradient(180deg,#b68cff,#8b5cf6);box-shadow:0 7px 0 #5b21b6}
+.node.w2{background:linear-gradient(180deg,#5eead4,#14b8a6);box-shadow:0 7px 0 #0f766e}
+.node.w3{background:linear-gradient(180deg,#ffb35c,#f97316);box-shadow:0 7px 0 #c2410c}
+.node.w4{background:linear-gradient(180deg,#ff7aa8,#ec4899);box-shadow:0 7px 0 #9d174d}
+.node.w1:active,.node.w2:active,.node.w3:active,.node.w4:active{transform:translateY(4px)}
+.node small{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--mut);white-space:nowrap;font-weight:700}
+.node-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
+.node-wrap:nth-child(odd){transform:translateX(-32px)}
+.node-wrap:nth-child(even){transform:translateX(32px)}
+.unit{margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* Soal */
+.question{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:8px;display:flex;gap:12px;align-items:flex-start}
+.question p{margin:0;font-size:1.05rem;font-weight:800;line-height:1.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}
+.chip{padding:8px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.chip.on{border-color:var(--ac2);color:var(--tx);background:#1d2a5c}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choices.one{grid-template-columns:1fr}
+.opt{padding:16px 10px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-weight:900;font-size:1.02rem;cursor:pointer;box-shadow:0 4px 0 var(--line);text-align:center;word-break:break-word;min-height:58px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okd);border-color:var(--ok);box-shadow:0 4px 0 #15803d;color:#c9ffd9}
+.opt.wrong{background:var(--bad-d);border-color:var(--bad);box-shadow:0 4px 0 #9f1239;color:#ffd0da}
+.isian{display:flex;gap:8px;margin-top:10px}
+.isian input{flex:1;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-weight:700;text-transform:none;letter-spacing:0}
+.isian input:focus{outline:none;border-color:var(--ac2)}
+.isian button{min-width:96px}
+
+/* Feedback bar */
+.feedback{position:fixed;left:0;right:0;bottom:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:2px solid;transform:translateY(100%);transition:transform .25s ease;z-index:5}
+.feedback.show{transform:translateY(0)}
+.feedback.ok{background:#16351f;border-color:var(--ok)}
+.feedback.bad{background:#3b1420;border-color:var(--bad)}
+.feedback .inner{max-width:520px;margin:0 auto}
+.feedback h3{font-size:1.2rem;font-weight:900;margin-bottom:4px}
+.feedback.ok h3{color:#7ef0a6}
+.feedback.bad h3{color:#ff9fb2}
+.feedback p{margin:4px 0;font-size:.95rem}
+.feedback .btn{margin-top:10px}
+
+/* Hasil */
+.result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.stat b{display:block;font-size:1.35rem;font-weight:900}
+.stat span{font-size:.78rem;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.wrong-list{width:100%;text-align:left;margin-top:12px}
+.wrong-item{background:var(--card);border:1px solid #5b1f33;border-radius:14px;padding:12px;margin-top:8px;font-size:.92rem}
+.wrong-item b{color:#ff9fb2}
+
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#fff;color:#0b0d1e;padding:12px 18px;border-radius:14px;font-weight:800;opacity:0;transition:.3s;max-width:90%;text-align:center;z-index:10;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 1. MASUK -->
+  <section id="secMasuk" class="hidden">
+    <div class="top"><div style="flex:1"></div></div>
+    <div class="center">
+      <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 10 C84 30 90 62 84 92 L36 92 C30 62 36 30 60 10Z" fill="#6b5bff"/>
+        <circle cx="60" cy="56" r="16" fill="#fff"/><circle cx="60" cy="56" r="7" fill="#0b0d1e"/>
+        <path d="M44 92 L36 110 L52 98Z M76 92 L84 110 L68 98Z" fill="#3ea8ff"/>
+        <path d="M52 92 L60 116 L68 92Z" fill="#ffc53d"/>
+      </svg>
+      <h1 class="heading" style="margin:0">Selamat datang!</h1>
+      <p class="muted" style="margin:0">Masukkan kode yang diberikan wali atau guru untuk mulai belajar.</p>
+      <input id="kode" class="field" placeholder="KODE" maxlength="6" autocomplete="off">
+      <button id="btnMasuk" class="btn">Masuk</button>
+    </div>
+  </section>
+
+  <!-- 2. PATH: daftar paket -->
+  <section id="secPaket" class="hidden">
+    <div class="top">
+      <div style="flex:1;font-weight:900;font-size:1.1rem">Halo, <span id="namaTampil"></span> 👋</div>
+      <button class="iconbtn" id="btnKeluar" title="Keluar">⎋</button>
+    </div>
+    <div class="unit">
+      <div>
+        <div class="title" style="margin:0">Paket latihan</div>
+        <div style="font-weight:900;font-size:1.1rem">Pilih paket untuk dikerjakan</div>
+      </div>
+      <svg class="mascot sm" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 10 C84 30 90 62 84 92 L36 92 C30 62 36 30 60 10Z" fill="#6b5bff"/>
+        <circle cx="60" cy="56" r="16" fill="#fff"/><circle cx="60" cy="56" r="7" fill="#0b0d1e"/>
+        <path d="M52 92 L60 116 L68 92Z" fill="#ffc53d"/>
+      </svg>
+    </div>
+    <div id="listPaket" class="path"></div>
+    <p class="muted" id="kosongPaket" style="text-align:center;margin-top:30px"></p>
+  </section>
+
+  <!-- 3. KERJAKAN: satu soal per layar -->
+  <section id="secKerja" class="hidden">
+    <div class="top">
+      <button class="iconbtn" id="btnBack" title="Kembali">←</button>
+      <div class="progress"><div id="barProgres" style="width:0%"></div></div>
+      <div class="badge">⭐ <span id="skorKecil">0</span></div>
+    </div>
+    <div class="title" id="judulPaket"></div>
+
+    <div class="question">
+      <svg class="mascot sm" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 10 C84 30 90 62 84 92 L36 92 C30 62 36 30 60 10Z" fill="#6b5bff"/>
+        <circle cx="60" cy="56" r="16" fill="#fff"/><circle cx="60" cy="56" r="7" fill="#0b0d1e"/>
+        <path d="M52 92 L60 116 L68 92Z" fill="#ffc53d"/>
+      </svg>
+      <div style="flex:1;min-width:0">
+        <div class="bubble" style="max-width:none;margin-bottom:6px">Soal <span id="nomorSoal"></span></div>
+        <p id="soalTanya"></p>
+      </div>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip" data-c="Yakin">Yakin</button>
+      <button class="chip" data-c="Ragu-ragu">Ragu-ragu</button>
+      <button class="chip" data-c="Asal tebak">Asal tebak</button>
+    </div>
+    <p class="muted" style="margin:0 0 4px;font-size:.85rem">Pilih seberapa yakin kamu, lalu jawab.</p>
+
+    <div id="pilihan"></div>
+  </section>
+
+  <!-- 4. HASIL -->
+  <section id="secHasil" class="hidden">
+    <div class="result">
+      <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 10 C84 30 90 62 84 92 L36 92 C30 62 36 30 60 10Z" fill="#6b5bff"/>
+        <circle cx="60" cy="56" r="16" fill="#fff"/><circle cx="60" cy="56" r="7" fill="#0b0d1e"/>
+        <path d="M44 92 L36 110 L52 98Z M76 92 L84 110 L68 98Z" fill="#3ea8ff"/>
+        <path d="M52 92 L60 116 L68 92Z" fill="#ffc53d"/>
+      </svg>
+      <h2 class="heading" id="judulHasil" style="margin:0"></h2>
+      <p class="muted" id="kesan" style="margin:0"></p>
+      <div class="stats">
+        <div class="stat"><b id="hBenar">0</b><span>Benar</span></div>
+        <div class="stat"><b id="hPersen">0%</b><span>Akurasi</span></div>
+        <div class="stat"><b id="hXP">+0</b><span>XP</span></div>
+      </div>
+    </div>
+    <div class="wrong-list" id="daftarSalah"></div>
+    <button class="btn green" id="btnKlaim" style="margin-top:18px">Kembali ke paket</button>
+  </section>
+
+  <!-- Umpan balik bawah layar -->
+  <div class="feedback" id="feedback">
+    <div class="inner">
+      <h3 id="fbJudul"></h3>
+      <div id="fbIsi"></div>
+      <button class="btn" id="fbBtn">Lanjut</button>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ===== KONFIGURASI FIREBASE ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyC23jXkWQ_IRadvgD3JYVXI3PC3zbDEA1A",
+  authDomain: "belajaryuk-21dc7.firebaseapp.com",
+  projectId: "belajaryuk-21dc7",
+  storageBucket: "belajaryuk-21dc7.firebasestorage.app",
+  messagingSenderId: "548699509547",
+  appId: "1:548699509547:web:669a52316d6be30ba86b6e"
+};
+if(typeof firebase === 'undefined'){
+  document.body.innerHTML = '<div style="font-family:system-ui;color:#f2f4ff;padding:24px;max-width:520px;margin:40px auto;line-height:1.6"><h2>Gagal memuat Firebase</h2><p>Halaman ini perlu dibuka lewat link internet (misalnya dari Vercel) di Chrome atau browser biasa, bukan dari pratinjau aplikasi.</p><p>Pastikan HP terhubung ke internet, lalu muat ulang halaman.</p></div>';
+  throw new Error('Firebase SDK tidak termuat');
+}
+firebase.initializeApp(firebaseConfig);
+const fs = firebase.firestore();
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KUNCI_LOKAL = 'belajaryuk_siswa_kode';
+const KUNCI_SELESAI = 'belajaryuk_paket_selesai';
+
+let murid = null, paket = null;
+let idx = 0, benar = 0, rincian = [], yakin = null, terkunci = false, timerLanjut = null;
+
+function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('show'),2400); }
+function tampil(id){ ['#secMasuk','#secPaket','#secKerja','#secHasil'].forEach(s => $(s).classList.toggle('hidden', s !== id)); }
+function selesaiLokal(){ try { return JSON.parse(localStorage.getItem(KUNCI_SELESAI)) || {}; } catch(e){ return {}; } }
+function tandaiSelesai(id, persen){ const m = selesaiLokal(); m[id] = Math.max(m[id] || 0, persen); localStorage.setItem(KUNCI_SELESAI, JSON.stringify(m)); }
+
+/* ---- Masuk ---- */
+async function masukDengan(kode){
+  try {
+    const doc = await fs.collection('kode').doc(kode).get();
+    if(!doc.exists){ localStorage.removeItem(KUNCI_LOKAL); tampil('#secMasuk'); return toast('Kode tidak ditemukan. Minta kode baru ke wali.'); }
+    murid = { kode, nama: doc.data().nama };
+    localStorage.setItem(KUNCI_LOKAL, kode);
+    $('#namaTampil').textContent = murid.nama;
+    await tampilDaftarPaket();
+  } catch(e){ toast('Gagal terhubung. Cek koneksi internet.'); }
+}
+$('#btnMasuk').onclick = () => {
+  const kode = $('#kode').value.trim().toUpperCase();
+  if(!kode) return toast('Masukkan kode dulu.');
+  masukDengan(kode);
+};
+$('#btnKeluar').onclick = () => {
+  localStorage.removeItem(KUNCI_LOKAL); murid = null;
+  $('#kode').value = ''; tampil('#secMasuk');
+};
+$('#btnBack').onclick = () => { if(confirm('Keluar dari latihan ini? Jawabanmu belum tersimpan.')){ clearTimeout(timerLanjut); tampilDaftarPaket(); } };
+$('#btnKlaim').onclick = () => tampilDaftarPaket();
+
+/* ---- Path: daftar paket ---- */
+async function tampilDaftarPaket(){
+  feedbackTutup();
+  const snap = await fs.collection('paket').where('kode','==',murid.kode).get();
+  const data = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b)=>a.waktu-b.waktu);
+  const selesai = selesaiLokal();
+  const box = $('#listPaket');
+  box.innerHTML = '';
+  $('#kosongPaket').textContent = data.length ? '' : 'Belum ada paket dari wali. Tunggu sebentar ya.';
+  data.forEach((p, n) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'node-wrap';
+    const sudah = selesai[p.id] !== undefined;
+    wrap.innerHTML = `<button class="node w${n % 5} ${sudah ? 'done' : ''}" data-id="${p.id}">${sudah ? '✓' : n+1}
+      <small>${esc(p.topik)}</small></button>`;
+    box.appendChild(wrap);
+  });
+  $$('#listPaket [data-id]').forEach(b => b.onclick = () => mulaiPaket(data.find(p => p.id === b.dataset.id)));
+  tampil('#secPaket');
+}
+
+/* ---- Kerjakan ---- */
+function mulaiPaket(p){
+  paket = p; idx = 0; benar = 0; rincian = []; yakin = null; terkunci = false;
+  $('#judulPaket').textContent = `${p.mapel} · ${p.topik}`;
+  $('#skorKecil').textContent = '0';
+  tampil('#secKerja');
+  tampilSoal();
+}
+function tampilSoal(){
+  feedbackTutup();
+  terkunci = false; yakin = null;
+  const s = paket.soal[idx];
+  $('#barProgres').style.width = `${(idx / paket.soal.length) * 100}%`;
+  $('#nomorSoal').textContent = `${idx+1} dari ${paket.soal.length}`;
+  $('#soalTanya').textContent = s.tanya;
+  $$('.chip').forEach(c => c.classList.remove('on'));
+
+  if(s.pilihan){
+    const satuKolom = s.pilihan.some(p => p.length > 14);
+    $('#pilihan').innerHTML = `<div class="choices ${satuKolom ? 'one' : ''}">` +
+      s.pilihan.map(p => `<button class="opt" data-p="${esc(p)}" disabled>${esc(p)}</button>`).join('') + `</div>`;
+    $$('#pilihan .opt').forEach(b => b.onclick = () => jawab(b.dataset.p, b));
+  } else {
+    $('#pilihan').innerHTML = `<div class="isian">
+      <input id="isian" placeholder="Ketik jawabanmu" autocomplete="off" disabled>
+      <button id="btnPeriksa" class="btn" disabled style="width:auto;padding:14px 18px">Periksa</button></div>`;
+    $('#btnPeriksa').onclick = () => jawab($('#isian').value.trim(), null);
+    $('#isian').onkeydown = e => { if(e.key === 'Enter' && !$('#btnPeriksa').disabled) jawab($('#isian').value.trim(), null); };
+  }
+}
+$$('.chip').forEach(c => c.onclick = () => {
+  yakin = c.dataset.c;
+  $$('.chip').forEach(x => x.classList.toggle('on', x === c));
+  $$('#pilihan .opt').forEach(x => x.disabled = false);
+  const isian = $('#isian');
+  if(isian){ isian.disabled = false; $('#btnPeriksa').disabled = false; isian.focus(); }
+});
+
+function jawab(nilai, tombol){
+  if(terkunci) return;
+  if(!yakin) return toast('Pilih dulu seberapa yakin kamu.');
+  terkunci = true;
+  const s = paket.soal[idx];
+  const ya = nilai.trim().toLowerCase() === String(s.kunci).trim().toLowerCase();
+  if(ya) benar++;
+  $('#skorKecil').textContent = benar;
+  rincian.push({ tanya:s.tanya, jawab:nilai, kunci:s.kunci, benar:ya, yakin, pembahasan:s.pembahasan });
+
+  // Tandai pilihan: hijau untuk kunci, merah untuk pilihan yang salah
+  $$('#pilihan .opt').forEach(b => {
+    b.disabled = true;
+    if(b.dataset.p === s.kunci) b.classList.add('right');
+    if(b === tombol && !ya) b.classList.add('wrong');
+  });
+  const isian = $('#isian');
+  if(isian){ isian.disabled = true; $('#btnPeriksa').disabled = true; }
+
+  const lanjut = () => { idx++; if(idx < paket.soal.length) tampilSoal(); else selesai(); };
+
+  if(ya){
+    // Benar: bar hijau singkat, lalu lanjut sendiri
+    feedbackTampil('ok', 'Benar! ✔', '', 'Lanjut');
+    timerLanjut = setTimeout(lanjut, 1000);
+  } else {
+    // Salah: bar merah dengan pembahasan, murid tekan Lanjut
+    feedbackTampil('bad', 'Belum tepat', `<p>Jawaban yang benar: <b>${esc(s.kunci)}</b></p><p>${esc(s.pembahasan)}</p>`, idx+1 < paket.soal.length ? 'Soal berikutnya' : 'Lihat hasil');
+    $('#fbBtn').onclick = () => { clearTimeout(timerLanjut); lanjut(); };
+  }
+}
+
+function feedbackTampil(jenis, judul, isi, labelTombol){
+  const fb = $('#feedback');
+  fb.className = `feedback show ${jenis}`;
+  $('#fbJudul').textContent = judul;
+  $('#fbIsi').innerHTML = isi;
+  $('#fbBtn').textContent = labelTombol;
+  $('#fbBtn').className = `btn ${jenis === 'ok' ? 'green' : ''}`;
+  $('#fbBtn').onclick = () => { clearTimeout(timerLanjut); const n = idx + 1; idx = n; if(idx < paket.soal.length) tampilSoal(); else selesai(); };
+  // Untuk jawaban benar, tombol hanya perlu jika pengguna ingin langsung lanjut
+}
+function feedbackTutup(){ $('#feedback').className = 'feedback'; }
+
+/* ---- Selesai ---- */
+async function selesai(){
+  feedbackTutup();
+  const total = paket.soal.length;
+  const persen = Math.round(benar / total * 100);
+  const xp = benar * 10;
+  tandaiSelesai(paket.id, persen);
+
+  $('#judulHasil').textContent = persen >= 80 ? 'Kerja bagus!' : persen >= 50 ? 'Hampir sempurna!' : 'Terus semangat!';
+  $('#kesan').textContent = persen >= 80 ? 'Kamu sudah paham materi ini.'
+    : persen >= 50 ? 'Ulangi soal yang salah supaya makin kuat.'
+    : 'Baca lagi pembahasannya, lalu coba paket ini lagi.';
+  $('#hBenar').textContent = `${benar}/${total}`;
+  $('#hPersen').textContent = `${persen}%`;
+  $('#hXP').textContent = `+${xp}`;
+
+  const salah = rincian.filter(r => !r.benar);
+  $('#daftarSalah').innerHTML = salah.length
+    ? `<div class="title" style="margin-top:6px">Perlu diulang</div>` + salah.map(r => `<div class="wrong-item">
+        <div>${esc(r.tanya)}</div>
+        <div style="margin-top:6px">Kunci: <b>${esc(r.kunci)}</b></div>
+        <div class="muted" style="margin-top:4px">${esc(r.pembahasan)}</div></div>`).join('')
+    : `<p style="text-align:center;color:#7ef0a6;font-weight:800">Semua jawaban benar! 🎉</p>`;
+  tampil('#secHasil');
+
+  try {
+    await fs.collection('hasil').add({
+      kode: murid.kode, nama: murid.nama, paketId: paket.id,
+      mapel: paket.mapel, topik: paket.topik,
+      benar, total, persen, rincian,
+      tgl: new Date().toISOString().slice(0,10), waktu: Date.now()
+    });
+    toast('Hasil terkirim ke wali ✔');
+  } catch(e){ toast('Hasil gagal dikirim. Cek koneksi.'); }
+}
+
+/* ---- Mulai: pakai kode yang tersimpan ---- */
+(function awal(){
+  const tersimpan = localStorage.getItem(KUNCI_LOKAL);
+  if(tersimpan) masukDengan(tersimpan);
+  else tampil('#secMasuk');
+})();
+</script>
+</body>
+</html>
